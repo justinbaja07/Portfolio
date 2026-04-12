@@ -4,6 +4,7 @@ import { ExternalLink, ArrowUpRight } from 'lucide-react';
 
 import newSaviraScreenshot from '@/assets/screenshots/savira-new-homepage.png';
 import texasOutdoorWorksScreenshot from '@/assets/screenshots/texasoutdoorworks-new-homepage.png';
+import texasPoolHouseScreenshot from '@/assets/screenshots/tph-new-homepage.png';
 
 const projects = [
   {
@@ -14,6 +15,15 @@ const projects = [
     title: 'Texas Outdoor Works',
     description:
       'A general contractor specializing in outdoor living spaces across Texas. Services include concrete patios, stamped concrete, driveways & walkways, outdoor kitchens, pergolas & patio covers, and custom fire pits & water features.',
+  },
+  {
+    href: 'https://texaspoolhousellc.com',
+    domain: 'texaspoolhousellc.com',
+    screenshot: texasPoolHouseScreenshot,
+    alt: 'Texas Pool House LLC - Homepage',
+    title: 'Texas Pool House LLC',
+    description:
+      'Home to the most iconic Texas-shaped pool in the Lone Star State. A family-oriented vacation rental featuring 4 bedrooms, 7 beds, and 2.5 bathrooms with a plethora of amenities for a comfortable and entertaining stay.',
   },
   {
     href: 'https://savira.app',
