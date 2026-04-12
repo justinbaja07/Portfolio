@@ -8,15 +8,6 @@ import texasPoolHouseScreenshot from '@/assets/screenshots/tph-new-homepage.png'
 
 const projects = [
   {
-    href: 'https://texasoutdoorworks.com',
-    domain: 'texasoutdoorworks.com',
-    screenshot: texasOutdoorWorksScreenshot,
-    alt: 'Texas Outdoor Works - Homepage',
-    title: 'Texas Outdoor Works',
-    description:
-      'A general contractor specializing in outdoor living spaces across Texas. Services include concrete patios, stamped concrete, driveways & walkways, outdoor kitchens, pergolas & patio covers, and custom fire pits & water features.',
-  },
-  {
     href: 'https://texaspoolhousellc.com',
     domain: 'texaspoolhousellc.com',
     screenshot: texasPoolHouseScreenshot,
@@ -24,6 +15,15 @@ const projects = [
     title: 'Texas Pool House LLC',
     description:
       'Home to the most iconic Texas-shaped pool in the Lone Star State. A family-oriented vacation rental featuring 4 bedrooms, 7 beds, and 2.5 bathrooms with a plethora of amenities for a comfortable and entertaining stay.',
+  },
+  {
+    href: 'https://texasoutdoorworks.com',
+    domain: 'texasoutdoorworks.com',
+    screenshot: texasOutdoorWorksScreenshot,
+    alt: 'Texas Outdoor Works - Homepage',
+    title: 'Texas Outdoor Works',
+    description:
+      'A general contractor specializing in outdoor living spaces across Texas. Services include concrete patios, stamped concrete, driveways & walkways, outdoor kitchens, pergolas & patio covers, and custom fire pits & water features.',
   },
   {
     href: 'https://savira.app',
