@@ -1,21 +1,57 @@
-import React from 'react';
+import React, { useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
 
 export default function HeroSection({ heroBg }) {
+  const spotlightRef = useRef(null);
+
+  const handleMouseMove = useCallback((e) => {
+    if (!spotlightRef.current) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    spotlightRef.current.style.background = `radial-gradient(700px circle at ${x}px ${y}px, rgba(251,191,36,0.08), transparent 50%)`;
+  }, []);
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#0a0a0a]">
+    <section
+      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#0a0a0a]"
+      onMouseMove={handleMouseMove}
+    >
       {/* Background image */}
       <div className="absolute inset-0">
         <img src={heroBg} alt="" className="w-full h-full object-cover opacity-30" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/60 via-transparent to-[#0a0a0a]" />
       </div>
 
-      {/* Subtle grid overlay */}
+      {/* Grid overlay */}
       <div className="absolute inset-0 opacity-[0.03]" style={{
         backgroundImage: 'linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px)',
         backgroundSize: '60px 60px'
       }} />
+
+      {/* Mouse spotlight — updated via ref, no re-renders */}
+      <div ref={spotlightRef} className="absolute inset-0 pointer-events-none" />
+
+      {/* Floating orbs */}
+      <motion.div
+        className="absolute rounded-full bg-amber-400/[0.13] blur-[100px] pointer-events-none"
+        style={{ width: 450, height: 450, top: '-10%', left: '-8%' }}
+        animate={{ x: [0, 50, -20, 0], y: [0, -60, 30, 0] }}
+        transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
+      />
+      <motion.div
+        className="absolute rounded-full bg-amber-300/[0.08] blur-[80px] pointer-events-none"
+        style={{ width: 320, height: 320, bottom: '5%', right: '-3%' }}
+        animate={{ x: [0, -35, 15, 0], y: [0, 45, -25, 0] }}
+        transition={{ duration: 19, repeat: Infinity, ease: 'easeInOut', delay: 4 }}
+      />
+      <motion.div
+        className="absolute rounded-full bg-yellow-500/[0.06] blur-[120px] pointer-events-none"
+        style={{ width: 260, height: 260, top: '45%', right: '18%' }}
+        animate={{ x: [0, 25, -45, 0], y: [0, -25, 12, 0] }}
+        transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut', delay: 8 }}
+      />
 
       <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
         <motion.div
@@ -53,7 +89,6 @@ export default function HeroSection({ heroBg }) {
         </motion.div>
       </div>
 
-      {/* Scroll indicator */}
       <motion.div
         className="absolute bottom-10 left-1/2 -translate-x-1/2"
         animate={{ y: [0, 8, 0] }}
