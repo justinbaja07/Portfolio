@@ -4,7 +4,7 @@ import { Mail, ArrowUpRight } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
 
 export default function ContactSection() {
-  const email = 'justinbaja07@gmail.com';
+  const email = 'justinbajawebdesign@gmail.com';
   const subject = encodeURIComponent("Let's work together");
   const isMobile = useIsMobile();
 
@@ -35,12 +35,12 @@ export default function ContactSection() {
           <a
             href={href}
             target={isMobile ? '_self' : '_blank'}
-            rel="noopener noreferrer"
-            className="group inline-flex items-center gap-3 bg-white text-[#0a0a0a] px-10 py-4 rounded-full font-medium hover:bg-amber-400 active:bg-amber-500 transition-all duration-300 shadow-lg hover:shadow-amber-400/20"
+            rel={isMobile ? undefined : 'noopener noreferrer'}
+            className="group inline-flex items-center gap-3 bg-white text-[#0a0a0a] px-6 sm:px-10 py-4 rounded-full text-sm sm:text-base font-medium hover:bg-amber-400 active:bg-amber-500 transition-all duration-300 shadow-lg hover:shadow-amber-400/20"
           >
-            <Mail className="w-5 h-5" />
-            <span>justinbaja07@gmail.com</span>
-            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300" />
+            <Mail className="w-5 h-5 shrink-0" />
+            <span>{email}</span>
+            <ArrowUpRight className="w-4 h-4 shrink-0 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300" />
           </a>
 
           <p className="text-white/40 text-sm mt-4">
